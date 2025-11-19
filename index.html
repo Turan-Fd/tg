@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="az">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TapGet</title>
+    <link rel="stylesheet" href="css/reset.css">
+</head>
+
+<body>
+    <style>
+        .load-scr {
+            width: 100%;
+            height: 100vh;
+            position: fixed;
+            z-index: 100;
+            background-color: var(--primary);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .load-scr.active {
+            display: none;
+        }
+
+        .load-scr .ctxt {
+            font-size: 65px;
+            font-weight: 600;
+            color: white;
+        }
+    </style>
+    <div class="load-scr">
+        <div class="ctxt">TapGet</div>
+    </div>
+    <script type="module">
+        import { auth } from "./js/data/firebase.js";
+        import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-auth.js";
+
+        onAuthStateChanged(auth, (user) => {
+            if (user) {
+                const userRole = localStorage.getItem("userRole"); // rol-u localStorage-da saxlayacağıq
+                if (userRole === "sahibkar") {
+                    window.location.href = "layout/seller/home.htm";
+                } else {
+                    window.location.href = "layout/user/home.htm";
+                }
+            } else {
+                window.location.href = "./extras/creation.htm";
+            }
+        });
+    </script>
+</body>
+
+</html>

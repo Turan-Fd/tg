@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TapGet - Giriş və Qeydiyyat</title>
+  <style>
+    :root {
+      --primary: #4a6bff;
+      --white: #ffffff;
+      --black: #333333;
+      --hoverly: #f0f2f5;
+      --gray: #6c757d;
+      --light-gray: #e9ecef;
+      --success: #28a745;
+      --danger: #dc3545;
+    }
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    
+    body {
+      background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+    
+    .container {
+      background-color: var(--white);
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      width: 100%;
+      max-width: 450px;
+      overflow: hidden;
+    }
+    
+    .header {
+      background-color: var(--primary);
+      color: var(--white);
+      padding: 25px 20px;
+      text-align: center;
+    }
+    
+    .header h2 {
+      font-size: 24px;
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+    
+    .header p {
+      font-size: 14px;
+      opacity: 0.9;
+    }
+    
+    .content {
+      padding: 25px 30px;
+    }
+    
+    .role-selection {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 25px;
+    }
+    
+    .role-option {
+      flex: 1;
+      text-align: center;
+    }
+    
+    .role-option input[type="radio"] {
+      display: none;
+    }
+    
+    .role-label {
+      display: block;
+      padding: 12px 15px;
+      border: 2px solid var(--light-gray);
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-weight: 500;
+      color: var(--gray);
+    }
+    
+    .role-option input[type="radio"]:checked + .role-label {
+      border-color: var(--primary);
+      background-color: rgba(74, 107, 255, 0.1);
+      color: var(--primary);
+    }
+    
+    .form-section {
+      margin-bottom: 25px;
+    }
+    
+    .form-section h3 {
+      color: var(--primary);
+      margin-bottom: 15px;
+      font-size: 18px;
+      position: relative;
+      padding-bottom: 8px;
+    }
+    
+    .form-section h3::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 40px;
+      height: 3px;
+      background-color: var(--primary);
+      border-radius: 3px;
+    }
+    
+    .input-group {
+      margin-bottom: 15px;
+    }
+    
+    .input-group input {
+      width: 100%;
+      padding: 14px 15px;
+      border: 2px solid var(--light-gray);
+      border-radius: 12px;
+      font-size: 16px;
+      transition: all 0.3s ease;
+      background-color: var(--white);
+    }
+    
+    .input-group input:focus {
+      border-color: var(--primary);
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(74, 107, 255, 0.2);
+    }
+    
+    .btn {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--white);
+    }
+    
+    .btn-primary:hover {
+      background-color: #3a5bef;
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(74, 107, 255, 0.3);
+    }
+    
+    .btn-primary:active {
+      transform: translateY(0);
+    }
+    
+    .divider {
+      display: flex;
+      align-items: center;
+      margin: 25px 0;
+      color: var(--gray);
+    }
+    
+    .divider::before,
+    .divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background-color: var(--light-gray);
+    }
+    
+    .divider span {
+      padding: 0 15px;
+      font-size: 14px;
+    }
+    
+    .footer {
+      text-align: center;
+      padding: 15px 0 5px;
+      color: var(--gray);
+      font-size: 14px;
+    }
+    
+    @media (max-width: 480px) {
+      .container {
+        border-radius: 15px;
+      }
+      
+      .content {
+        padding: 20px;
+      }
+      
+      .header {
+        padding: 20px 15px;
+      }
+    }
+    .asan-s{
+      width: 180px;
+      height: 60px;
+      border-radius: 50px;
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      padding: 10px;
+      border: 1px solid var(--primary);
+      background-color: rgba(255, 255, 255, 0.5);
+      cursor: pointer;
+      z-index: 900;
+      backdrop-filter: blur(10px);
+    }
+    .asan-s img{
+      width: 100%;
+      height: 100%;
+      border-radius: 50px 0 0 50px;
+    }
+  </style>
+</head>
+<body>
+  <div class="asan-s">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Logo_of_Asan_Imza.svg/482px-Logo_of_Asan_Imza.svg.png" alt="">
+  </div>
+  <div class="container">
+    <div class="header">
+      <h2>TapGet</h2>
+      <p>Xoş gəlmisiniz! Hesabınıza daxil olun və ya yeni hesab yaradın</p>
+    </div>
+    
+    <div class="content">
+      <div class="role-selection">
+        <div class="role-option">
+          <input type="radio" name="role" value="vetendas" id="vetendas" checked>
+          <label for="vetendas" class="role-label">Vətəndaş</label>
+        </div>
+        <div class="role-option">
+          <input type="radio" name="role" value="sahibkar" id="sahibkar">
+          <label for="sahibkar" class="role-label">Sahibkar</label>
+        </div>
+      </div>
+      
+      <div class="form-section">
+        <h3>Qeydiyyat</h3>
+        <div class="input-group">
+          <input type="email" id="signupEmail" placeholder="Email ünvanı">
+        </div>
+        <div class="input-group">
+          <input type="password" id="signupPassword" placeholder="Şifrə">
+        </div>
+        <button id="signupBtn" class="btn btn-primary">Qeydiyyatdan keç</button>
+      </div>
+      
+      <div class="divider">
+        <span>və ya</span>
+      </div>
+      
+      <div class="form-section">
+        <h3>Giriş</h3>
+        <div class="input-group">
+          <input type="email" id="loginEmail" placeholder="Email ünvanı">
+        </div>
+        <div class="input-group">
+          <input type="password" id="loginPassword" placeholder="Şifrə">
+        </div>
+        <button id="loginBtn" class="btn btn-primary">Daxil ol</button>
+      </div>
+    </div>
+    
+    <div class="footer">
+      <p>TapGet &copy; 2025</p>
+    </div>
+  </div>
+
+  <script type="module" src="../js/data/creation.js"></script>
+</body>
+</html>
